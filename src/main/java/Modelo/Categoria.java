@@ -1,19 +1,31 @@
 package Modelo;
 
-public class Categoria {
-    int id;
-    String nombre;
+import jakarta.persistence.*;
 
-    public Categoria(int id, String nombre) {
-        this.id = id;
-        this.nombre = nombre;
+@Entity
+@Table(name = "categoria")
+public class Categoria {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Integer id;
+
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre;
+
+    public Categoria() {
     }
 
-    public int getId() {
+    public Categoria(String nombre, Integer id) {
+        this.nombre = nombre;
+        this.id = id;
+    }
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -24,4 +36,5 @@ public class Categoria {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+
 }

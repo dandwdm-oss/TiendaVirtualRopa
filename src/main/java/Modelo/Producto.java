@@ -1,29 +1,58 @@
 package Modelo;
 
-public class Producto {
-    int id;
-    String nombre;
-    String descripcion;
-    double precio;
-    int stock;
-    String imagen;
-    int id_categoria;
+import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
-    public Producto(int id, String nombre, String descripcion, double precio, int stock, String imagen, int id_categoria) {
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "producto")
+public class Producto {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Integer id;
+
+    @Column(name = "nombre", nullable = false, length = 150)
+    private String nombre;
+
+    @Lob
+    @Column(name = "descripcion")
+    private String descripcion;
+
+    @Column(name = "precio", nullable = false, precision = 10, scale = 2)
+    private BigDecimal precio;
+
+    @ColumnDefault("0")
+    @Column(name = "stock", nullable = false)
+    private Integer stock;
+
+    @Column(name = "imagen", length = 500)
+    private String imagen;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "categoria", nullable = false)
+    private Categoria categoria;
+
+
+    public Producto() {
+    }
+
+    public Producto(Integer id, String nombre, String descripcion, BigDecimal precio, Integer stock, String imagen, Categoria categoria) {
         this.id = id;
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.precio = precio;
         this.stock = stock;
         this.imagen = imagen;
-        this.id_categoria = id_categoria;
+        this.categoria = categoria;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -43,19 +72,19 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
-    public double getPrecio() {
+    public BigDecimal getPrecio() {
         return precio;
     }
 
-    public void setPrecio(double precio) {
+    public void setPrecio(BigDecimal precio) {
         this.precio = precio;
     }
 
-    public int getStock() {
+    public Integer getStock() {
         return stock;
     }
 
-    public void setStock(int stock) {
+    public void setStock(Integer stock) {
         this.stock = stock;
     }
 
@@ -67,11 +96,12 @@ public class Producto {
         this.imagen = imagen;
     }
 
-    public int getId_categoria() {
-        return id_categoria;
+    public Categoria getCategoria() {
+        return categoria;
     }
 
-    public void setId_categoria(int id_categoria) {
-        this.id_categoria = id_categoria;
+    public void setCategoria(Categoria categoria) {
+        this.categoria = categoria;
     }
+
 }

@@ -1,31 +1,61 @@
 package Modelo;
 
-import java.util.Date;
+import jakarta.persistence.*;
+import org.hibernate.annotations.ColumnDefault;
 
+import java.time.Instant;
+
+@Entity
+@Table(name = "usuario")
 public class Usuario {
-    int id;
-    String nombre;
-    String apellidos;
-    String email;
-    String password;
-    String rol;
-    Date fecha_registro;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Integer id;
 
-    public Usuario(Date fecha_registro, String rol, String password, String email, String apellidos, String nombre, int id) {
-        this.fecha_registro = fecha_registro;
-        this.rol = rol.toLowerCase().trim();
-        this.password = password;
-        this.email = email;
-        this.apellidos = apellidos;
-        this.nombre = nombre;
-        this.id = id;
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre;
+
+    @Column(name = "apellidos", nullable = false, length = 150)
+    private String apellidos;
+
+    @Column(name = "email", nullable = false, length = 150)
+    private String email;
+
+    @Column(name = "password", nullable = false)
+    private String password;
+
+    @ColumnDefault("'CLIENTE'")
+    @Lob
+    @Column(name = "rol", nullable = false)
+    private String rol;
+
+
+    public Usuario() {
     }
 
-    public int getId() {
+    public Usuario(Integer id, String nombre, String apellidos, String email, String password, String rol, Instant fechaRegistro) {
+        this.id = id;
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.email = email;
+        this.password = password;
+        this.rol = rol;
+        this.fechaRegistro = fechaRegistro;
+    }
+
+    @ColumnDefault("current_timestamp()")
+    @Column(name = "fecha_registro", nullable = false)
+
+
+
+    private Instant fechaRegistro;
+
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -69,11 +99,12 @@ public class Usuario {
         this.rol = rol;
     }
 
-    public Date getFecha_registro() {
-        return fecha_registro;
+    public Instant getFechaRegistro() {
+        return fechaRegistro;
     }
 
-    public void setFecha_registro(Date fecha_registro) {
-        this.fecha_registro = fecha_registro;
+    public void setFechaRegistro(Instant fechaRegistro) {
+        this.fechaRegistro = fechaRegistro;
     }
+
 }
