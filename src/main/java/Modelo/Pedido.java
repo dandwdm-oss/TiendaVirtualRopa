@@ -41,6 +41,13 @@ public class Pedido {
         this.estado = estado;
     }
 
+    public Pedido(Usuario idUsuario, Instant fecha, BigDecimal total, String estado) {
+        this.idUsuario = idUsuario;
+        this.fecha = fecha;
+        this.total = total;
+        this.estado = estado;
+    }
+
     public Integer getId() {
         return id;
     }

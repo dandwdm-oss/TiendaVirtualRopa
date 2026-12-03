@@ -48,6 +48,15 @@ public class Producto {
         this.categoria = categoria;
     }
 
+    public Producto(String nombre, String descripcion, BigDecimal precio, Integer stock, String imagen, Categoria categoria) {
+        this.nombre = nombre;
+        this.descripcion = descripcion;
+        this.precio = precio;
+        this.stock = stock;
+        this.imagen = imagen;
+        this.categoria = categoria;
+    }
+
     public Integer getId() {
         return id;
     }

@@ -40,6 +40,13 @@ public class LineaPedido {
         this.precioUnitario = precioUnitario;
     }
 
+    public LineaPedido(Pedido idPedido, Producto idProducto, Integer cantidad, BigDecimal precioUnitario) {
+        this.idPedido = idPedido;
+        this.idProducto = idProducto;
+        this.cantidad = cantidad;
+        this.precioUnitario = precioUnitario;
+    }
+
     public Integer getId() {
         return id;
     }

@@ -44,6 +44,15 @@ public class Usuario {
         this.fechaRegistro = fechaRegistro;
     }
 
+    public Usuario(String nombre, String apellidos, String email, String password, String rol, Instant fechaRegistro) {
+        this.nombre = nombre;
+        this.apellidos = apellidos;
+        this.email = email;
+        this.password = password;
+        this.rol = rol;
+        this.fechaRegistro = fechaRegistro;
+    }
+
     @ColumnDefault("current_timestamp()")
     @Column(name = "fecha_registro", nullable = false)
 

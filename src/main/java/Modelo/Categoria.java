@@ -21,6 +21,10 @@ public class Categoria {
         this.id = id;
     }
 
+    public Categoria(String nombre) {
+        this.nombre = nombre;
+    }
+
     public Integer getId() {
         return id;
     }
