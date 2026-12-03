@@ -11,7 +11,7 @@ public interface ProductoDAO {
     void borrar(Integer id);
     boolean bajarStock(Integer id, int cantidad);
     List<Producto> buscarCategoria(Categoria categoria);
-
-
+    List<Producto> buscarNombre(String nombre);
+    List<Producto> buscarPrecioEntre(double min, double max);
 
 }
