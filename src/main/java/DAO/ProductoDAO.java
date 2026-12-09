@@ -7,7 +7,7 @@ import Modelo.Producto;
 
 public interface ProductoDAO {
 
-    Producto guardar(Producto p);
+    String guardar(Producto p);
     void borrar(Integer id);
     boolean bajarStock(Integer id, int cantidad);
     List<Producto> buscarCategoria(Categoria categoria);
