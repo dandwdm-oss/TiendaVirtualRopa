@@ -13,5 +13,6 @@ public interface ProductoDAO {
     List<Producto> buscarCategoria(Categoria categoria);
     List<Producto> buscarNombre(String nombre);
     List<Producto> buscarPrecioEntre(double min, double max);
+  
 
 }
