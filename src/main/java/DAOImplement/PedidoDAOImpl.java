@@ -22,13 +22,12 @@ public class PedidoDAOImpl implements PedidoDAO{
 
     @Override
     public List<Pedido> buscarEstado(String estado) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'buscarEstado'");
+      return sesion.createQuery("from pedido where estado = :e order by fecha desc ", Pedido.class).setParameter("e",estado).list();
     }
 
     @Override
     public List<Pedido> buscarFechaEntre(Instant desde, Instant hasta) {
-        return sesion.createQuery("from Pedido where fecha between :d and :h order by fecha desc", Pedido.class)
+        return sesion.createQuery("from pedido where fecha between :d and :h order by fecha desc", Pedido.class)
                  .setParameter("d", desde).setParameter("h", hasta).list();
     }
 
@@ -47,9 +46,9 @@ public class PedidoDAOImpl implements PedidoDAO{
     }
 
     @Override
-    public void actualizar(Pedido pedido) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'actualizar'");
+    public String actualizar(Pedido pedido) {
+        sesion.merge(pedido);
+        return "Pedido Actualizado";
     }
 
     @Override
