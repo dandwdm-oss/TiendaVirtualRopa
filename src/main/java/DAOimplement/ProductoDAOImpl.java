@@ -46,7 +46,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     public boolean bajarStock(Integer id, int cantidad) {
 
         int update = sesion
-                .createMutationQuery("UPDATE Producto p SET p.stock = p.stock - :c WHERE p.id = :id AND p.stock >= :c")
+                .createMutationQuery("UPDATE producto p SET p.stock = p.stock - :c WHERE p.id = :id AND p.stock >= :c")
                 .setParameter("c", cantidad)
                 .setParameter("id", id)
                 .executeUpdate();
@@ -59,7 +59,7 @@ public class ProductoDAOImpl implements ProductoDAO {
 
         // return lista filtrada por la categoria
         return sesion
-                .createQuery("from Producto where categoria = :c and activo = true order by nombre", Producto.class)
+                .createQuery("from producto where categoria = :c and activo = true order by nombre", Producto.class)
                 .setParameter("c", c).list();
 
     }
@@ -67,7 +67,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     @Override
     public List<Producto> buscarNombre(String nombre) {
         return sesion
-                .createQuery("from Producto where lower(nombre) like lower(:n) and activo = true order by nombre",
+                .createQuery("from producto where lower(nombre) like lower(:n) and activo = true order by nombre",
                         Producto.class)
                 .setParameter("n", "%" + nombre + "%").list();
     }
@@ -75,7 +75,7 @@ public class ProductoDAOImpl implements ProductoDAO {
     @Override
     public List<Producto> buscarPrecioEntre(double min, double max) {
 
-        return sesion.createQuery("from Producto where precio between :min and :max and activo = true order by precio",
+        return sesion.createQuery("from producto where precio between :min and :max and activo = true order by precio",
                         Producto.class).setParameter("min", BigDecimal.valueOf(min))
                         .setParameter("max", BigDecimal.valueOf(max)).list();
     }

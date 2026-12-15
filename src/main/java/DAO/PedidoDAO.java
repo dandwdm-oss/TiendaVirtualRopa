@@ -13,5 +13,5 @@ public interface PedidoDAO {
     List<Pedido> buscarEstado(String estado);
     List<Pedido> buscarFechaEntre(Instant desde, Instant hasta);
     String guardar(Pedido pedido);
-    void actualizar(Pedido pedido);
+    String actualizar(Pedido pedido);
 }
