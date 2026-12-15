@@ -1,4 +1,4 @@
-package DAOimplement;
+package DAOImplement;
 
 
 import java.time.Instant;
@@ -16,7 +16,7 @@ public class PedidoDAOImpl implements PedidoDAO{
     @Override
     public List<Pedido> buscarUsuario(Usuario u) {
         
-       return sesion.createQuery("from pedido where id_usuario = :u and activo = true order by id", Pedido.class)
+       return sesion.createQuery("from pedido  where id_usuario = :u and activo = true order by id", Pedido.class)
                 .setParameter("u", u).list();
     }
 
